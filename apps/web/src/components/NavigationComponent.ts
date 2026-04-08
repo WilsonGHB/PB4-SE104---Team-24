@@ -3,8 +3,8 @@ import { html } from "@web/helpers/webComponents";
 export class NavigationComponent extends HTMLElement {
     public connectedCallback(): void {
         this.attachShadow({ mode: "open" });
-
         this.render();
+        this._setupCartListener();
     }
 
     private render(): void {
@@ -73,8 +73,29 @@ export class NavigationComponent extends HTMLElement {
                     .right {
                         display: flex;
                         align-items: center;
-                        gap: 0.8rem;
+                        gap: 1rem;
                         flex-shrink: 0;
+                        position: relative;
+                        margin-left: auto;
+                    }
+
+                    .cart-btn {
+                        background: none;
+                        border: none;
+                        cursor: pointer;
+                        padding: 0.5rem;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                    }
+
+                    .cart-btn img {
+                        height: 50px;
+                        width: auto;
+                    }
+
+                    .cart-btn:hover img {
+                        opacity: 0.8;
                     }
 
                     .meta {
@@ -123,6 +144,9 @@ export class NavigationComponent extends HTMLElement {
                     <div class="right">
                         <a href="/example.html" class="meta">Inloggen</a>
                         <a href="/example.html" class="meta">Registreren</a>
+                        <button id="cart-btn" class="cart-btn" aria-label="Winkelwagen">
+                            <img src="/assets/img/winkelwagenImg.png" alt="Winkelwagen" />
+                        </button>
                     </div>
                 </nav>
             </header>
@@ -131,6 +155,18 @@ export class NavigationComponent extends HTMLElement {
         this.shadowRoot.firstChild?.remove();
         this.shadowRoot.append(element);
     }
+
+    private _setupCartListener(): void {
+    const cartBtn = this.shadowRoot!.querySelector("#cart-btn") as HTMLButtonElement;
+
+    cartBtn.addEventListener("click", () => {
+        document.dispatchEvent(new CustomEvent("cart-toggle", {
+            detail: { open: true },
+            bubbles: true,
+            composed: true,
+        }));
+    });
+}
 }
 
 window.customElements.define("webshop-navigation", NavigationComponent);
