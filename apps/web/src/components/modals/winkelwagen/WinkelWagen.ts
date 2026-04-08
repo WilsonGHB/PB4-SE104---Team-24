@@ -96,7 +96,7 @@ export class WinkelWagen extends HTMLElement {
 
         const element: HTMLElement = html`
             <div>
-                <webshop-base-modal title="Winkelwagen" ?open=${this.isOpen()}>
+                <webshop-base-modal title="Winkelwagen">
                     <style>
                         .cart-container {
                             display: flex;
@@ -175,6 +175,13 @@ export class WinkelWagen extends HTMLElement {
         `;
 
         const baseModal: HTMLElement = element.querySelector("webshop-base-modal")!;
+
+        if (this.isOpen()) {
+            baseModal.setAttribute("open", "");
+        }
+        else {
+            baseModal.removeAttribute("open");
+        }
 
         baseModal.addEventListener("modal-close", () => {
             this.close();

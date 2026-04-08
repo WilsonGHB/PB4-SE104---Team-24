@@ -1,3 +1,7 @@
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
+/* eslint-disable @typescript-eslint/restrict-plus-operands */
+/* eslint-disable @typescript-eslint/no-unsafe-return */
+/* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import { ICartService } from "@api/interfaces/ICartService";
 import { CartItemResponse, CartResponse } from "@shared/types";
 import { PoolConnection, ResultSetHeader } from "mysql2/promise";
@@ -61,7 +65,6 @@ export class CartService implements ICartService {
                 };
             });
 
-            // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-return, @typescript-eslint/restrict-plus-operands, @typescript-eslint/no-unsafe-member-access
             const totalPrice: number = items.reduce((total, item) => total + item.linePrice, 0);
 
             return {

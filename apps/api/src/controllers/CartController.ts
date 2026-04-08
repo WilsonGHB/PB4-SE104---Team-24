@@ -14,10 +14,20 @@ type UpdateItemRequestBody = {
 
 export class CartController {
     private readonly _cartService: ICartService = new CartService();
-    private static readonly DefaultUserId = 1;
 
     public async getCart(req: Request, res: Response): Promise<void> {
-        const userId: number = this.getCurrentUserId(req);
+        if (!req.userId) {
+            res.json({
+                cartId: 0,
+                userId: 0,
+                items: [],
+                totalPrice: 0,
+            } as CartResponse);
+
+            return;
+        }
+
+        const userId: number = req.userId;
         const cart: CartResponse = await this._cartService.getCartByUserId(userId);
 
         res.json(cart);
@@ -37,7 +47,15 @@ export class CartController {
             return;
         }
 
-        const userId: number = this.getCurrentUserId(req);
+        if (!req.userId) {
+            res.status(401).json({
+                message: "Login required",
+            });
+
+            return;
+        }
+
+        const userId: number = req.userId;
         const success: boolean = await this._cartService.addItem(userId, productId, quantity);
 
         if (!success) {
@@ -64,7 +82,15 @@ export class CartController {
             return;
         }
 
-        const userId: number = this.getCurrentUserId(req);
+        if (!req.userId) {
+            res.status(401).json({
+                message: "Login required",
+            });
+
+            return;
+        }
+
+        const userId: number = req.userId;
         const success: boolean = await this._cartService.updateItemQuantity(userId, cartItemId, quantity);
 
         if (!success) {
@@ -89,7 +115,15 @@ export class CartController {
             return;
         }
 
-        const userId: number = this.getCurrentUserId(req);
+        if (!req.userId) {
+            res.status(401).json({
+                message: "Login required",
+            });
+
+            return;
+        }
+
+        const userId: number = req.userId;
         const success: boolean = await this._cartService.removeItem(userId, cartItemId);
 
         if (!success) {
@@ -101,9 +135,5 @@ export class CartController {
         }
 
         res.status(204).end();
-    }
-
-    private getCurrentUserId(req: Request): number {
-        return req.userId ?? CartController.DefaultUserId;
     }
 }
