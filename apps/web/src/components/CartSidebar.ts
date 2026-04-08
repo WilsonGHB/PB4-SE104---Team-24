@@ -122,13 +122,13 @@ export class CartSidebar extends HTMLElement {
     }
 
     private _setupListeners(): void {
-        const sidebar = this.shadowRoot!.querySelector("#cart-sidebar") as HTMLElement;
-        const overlay = this.shadowRoot!.querySelector("#cart-overlay") as HTMLElement;
-        const closeBtn = this.shadowRoot!.querySelector("#close-btn") as HTMLElement;
+        const sidebar: HTMLElement = this.shadowRoot!.querySelector("#cart-sidebar") as HTMLElement;
+        const overlay: HTMLElement = this.shadowRoot!.querySelector("#cart-overlay") as HTMLElement;
+        const closeBtn: HTMLElement = this.shadowRoot!.querySelector("#close-btn") as HTMLElement;
 
         // winkelwagen open/close via event
         document.addEventListener("cart-toggle", (e: Event) => {
-            const isOpen = (e as CustomEvent).detail?.open;
+            const isOpen: boolean = (e as CustomEvent<{ open: boolean }>).detail.open;
             sidebar.classList.toggle("open", isOpen);
             overlay.classList.toggle("open", isOpen);
         });
