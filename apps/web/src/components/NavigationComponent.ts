@@ -127,6 +127,14 @@ export class NavigationComponent extends HTMLElement {
             </header>
         `;
 
+        const cartButtonElement: HTMLButtonElement = element.querySelector("#cart-button")!;
+        cartButtonElement.addEventListener("click", () => {
+            this.dispatchEvent(new CustomEvent("open-cart", {
+                bubbles: true,
+                composed: true,
+            }));
+        });
+
         this.shadowRoot.firstChild?.remove();
         this.shadowRoot.append(element);
     }

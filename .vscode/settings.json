@@ -18,7 +18,10 @@
     "lit-plugin.rules.no-complex-attribute-binding": "off",
     "npm.packageManager": "npm",
     "github.copilot.enable": {
-        "*": false
+        "*": true,
+        "plaintext": true,
+        "markdown": false,
+        "scminput": false
     },
     "html.format.indentInnerHtml": true,
     "html.format.maxPreserveNewLines": 1,
@@ -26,5 +29,8 @@
     "html.format.templating": true,
     "html.format.extraLiners": "",
     "explorer.compactFolders": false,
-    "workbench.tree.indent": 16
+    "workbench.tree.indent": 16,
+    "[tailwindcss]": {
+        "editor.defaultFormatter": "esbenp.prettier-vscode"
+    }
 }
