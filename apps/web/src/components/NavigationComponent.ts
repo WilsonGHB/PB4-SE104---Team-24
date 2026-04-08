@@ -102,7 +102,7 @@ export class NavigationComponent extends HTMLElement {
                         }
 
                         .logo {
-                            height: 34px;
+                            height: 80px;
                         }
                     }
                 </style>
@@ -126,14 +126,6 @@ export class NavigationComponent extends HTMLElement {
                 </nav>
             </header>
         `;
-
-        const cartButtonElement: HTMLButtonElement = element.querySelector("#cart-button")!;
-        cartButtonElement.addEventListener("click", () => {
-            this.dispatchEvent(new CustomEvent("open-cart", {
-                bubbles: true,
-                composed: true,
-            }));
-        });
 
         this.shadowRoot.firstChild?.remove();
         this.shadowRoot.append(element);
