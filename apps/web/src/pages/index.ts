@@ -1,4 +1,5 @@
 import "@web/components/NavigationComponent";
+import "@web/components/CartSidebar";
 import "@web/components/WelcomeComponent";
 import "@web/components/modals/winkelwagen/WinkelWagen";
 
@@ -28,13 +29,10 @@ export class IndexPageComponent extends HTMLElement {
         const element: HTMLElement = html`
             <div>
                 <webshop-navigation></webshop-navigation>
-                <webshop-winkelwagen-modal id="cart-modal"></webshop-winkelwagen-modal>
+                <webshop-cart-sidebar></webshop-cart-sidebar>
 
                 <div>
-                    <h1>
-                        Welkom bij de LucaStars Webshop!
-                    </h1>
-
+                    <h1>Welkom bij de LucaStars Webshop!</h1>
                     <webshop-welcome></webshop-welcome>
                 </div>
             </div>
