@@ -13,10 +13,25 @@ export class NavigationComponent extends HTMLElement {
         }
 
         const element: HTMLElement = html`
-            <nav>
-                <a href="/index.html">Home</a>
-                <a href="/example.html">Example</a>
-            </nav>
+            <div>
+                <style>
+                    nav {
+                        display: flex;
+                        align-items: center;
+                        gap: 1rem;
+                    }
+
+                    .logo {
+                        height: 90px;
+                        width: auto;
+                        display: block;
+                    }
+                </style>
+                <nav>
+                    <a href="/index.html"><img src="/assets/img/logoLucaStars.png" alt="LucaStars Logo" class="logo" /></a>
+                    <a href="/example.html">Example</a>
+                </nav>
+            </div>
         `;
 
         this.shadowRoot.firstChild?.remove();
