@@ -1,3 +1,4 @@
+import "@web/components/CartSidebar";
 import "@web/components/NavigationComponent";
 import "@web/components/WelcomeComponent";
 
@@ -109,6 +110,8 @@ class ContactPageComponent extends HTMLElement {
                 </style>
 
                 <webshop-navigation></webshop-navigation>
+
+                <webshop-cart-sidebar></webshop-cart-sidebar>
 
                 <div class="container">
                     <div class="content">
