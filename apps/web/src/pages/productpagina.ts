@@ -386,6 +386,13 @@ export class ProductPaginaComponent extends HTMLElement {
         button?.addEventListener("click", () => {
             alert("Toegevoegd aan winkelwagen!");
         });
+
+        const cardButtons: NodeListOf<Element> = element.querySelectorAll(".card-btn");
+        cardButtons.forEach(btn => {
+            btn.addEventListener("click", () => {
+                alert("Toegevoegd aan winkelwagen!");
+            });
+        });
     }
 }
 
