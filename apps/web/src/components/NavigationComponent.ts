@@ -15,7 +15,6 @@ export class NavigationComponent extends HTMLElement {
         const element: HTMLElement = html`
             <nav>
                 <a href="/index.html">Home</a>
-                <a href="/example.html">Example</a>
                 <a href="/contact.html">Contact</a>
             </nav>
         `;
