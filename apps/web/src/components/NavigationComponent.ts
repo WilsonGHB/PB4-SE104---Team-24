@@ -157,16 +157,20 @@ export class NavigationComponent extends HTMLElement {
     }
 
     private _setupCartListener(): void {
-    const cartBtn = this.shadowRoot!.querySelector("#cart-btn") as HTMLButtonElement;
+        const cartBtn: HTMLButtonElement | null = this.shadowRoot!.querySelector("#cart-btn");
 
-    cartBtn.addEventListener("click", () => {
-        document.dispatchEvent(new CustomEvent("cart-toggle", {
-            detail: { open: true },
-            bubbles: true,
-            composed: true,
-        }));
-    });
-}
+        if (!cartBtn) {
+            return;
+        }
+
+        cartBtn.addEventListener("click", () => {
+            document.dispatchEvent(new CustomEvent("cart-toggle", {
+                detail: { open: true },
+                bubbles: true,
+                composed: true,
+            }));
+        });
+    }
 }
 
 window.customElements.define("webshop-navigation", NavigationComponent);
