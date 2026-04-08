@@ -1,5 +1,7 @@
 import "@web/components/NavigationComponent";
+import "@web/components/CartSidebar";
 import "@web/components/WelcomeComponent";
+import "@web/components/modals/winkelwagen/WinkelWagen";
 
 import { WebEvent } from "@web/enums/WebEvent";
 import { html } from "@web/helpers/webComponents";
@@ -27,16 +29,23 @@ export class IndexPageComponent extends HTMLElement {
         const element: HTMLElement = html`
             <div>
                 <webshop-navigation></webshop-navigation>
+                <webshop-cart-sidebar></webshop-cart-sidebar>
 
                 <div>
-                    <h1>
-                        Welkom bij de LucaStars Webshop!
-                    </h1>
-
+                    <h1>Welkom bij de LucaStars Webshop!</h1>
                     <webshop-welcome></webshop-welcome>
                 </div>
             </div>
         `;
+
+        const cartModalElement: HTMLElement = element.querySelector("#cart-modal")!;
+        element.addEventListener("open-cart", async () => {
+            await (cartModalElement as unknown as { open: () => Promise<void> }).open();
+        });
+
+        element.addEventListener("checkout-clicked", () => {
+            console.log("Checkout clicked. Checkout page volgt later.");
+        });
 
         this.shadowRoot.firstChild?.remove();
         this.shadowRoot.append(element);
