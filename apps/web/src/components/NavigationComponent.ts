@@ -116,6 +116,7 @@ export class NavigationComponent extends HTMLElement {
                         <div class="links">
                             <a href="/index.html">Winkel</a>
                             <a href="/example.html">Over</a>
+                            <a href="/contact.html">Contact</a>
                         </div>
                     </div>
 
