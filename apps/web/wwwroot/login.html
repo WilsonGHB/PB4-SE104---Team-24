@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inloggen - LucaStars Webshop</title>
+    <meta name="description" content="Log in op uw LucaStars account om te kunnen winkelen. Toegankelijk en veilig inloggen.">
+    <link href="/assets/css/default.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navigation" role="navigation" aria-label="Hoofdnavigatie">
+            <div class="container">
+                <div class="nav-content">
+                    <a href="/home.html" class="logo" aria-label="LucaStars Webshop home">
+                        <span class="logo-text">Luca</span><span class="logo-accent">Stars</span>
+                    </a>
+                    <div class="nav-menu">
+                        <a href="/home.html" class="nav-link">Home</a>
+                        <a href="/games.html" class="nav-link">Games</a>
+                        <a href="/about.html" class="nav-link">Over Ons</a>
+                        <a href="/contact.html" class="nav-link">Contact</a>
+                    </div>
+                    <div class="nav-actions">
+                        <button class="btn btn-primary" onclick="location.href='/register.html'">
+                            <span class="btn-icon">+</span>
+                            Registreren
+                        </button>
+                        <button class="btn btn-cart" onclick="location.href='/home.html'" aria-label="Winkelmand">
+                            <span class="btn-icon">?</span>
+                            Winkelmand
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <section class="auth-section" role="main">
+                <div class="auth-container">
+                    <div class="auth-header">
+                        <h1 class="auth-title">Inloggen</h1>
+                        <p class="auth-subtitle">Log in op uw account om te kunnen winkelen</p>
+                    </div>
+
+                    <form class="auth-form" id="loginForm">
+                        <div class="form-group">
+                            <label for="username" class="form-label">
+                                Gebruikersnaam of E-mail
+                                <span class="required" aria-label="verplicht">*</span>
+                            </label>
+                            <input 
+                                type="text" 
+                                id="username" 
+                                name="username" 
+                                class="form-input" 
+                                required 
+                                aria-describedby="username-error"
+                                placeholder="Gebruikersnaam of e-mail"
+                                autocomplete="username"
+                            >
+                            <div id="username-error" class="form-error" role="alert" aria-live="polite"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password" class="form-label">
+                                Wachtwoord
+                                <span class="required" aria-label="verplicht">*</span>
+                            </label>
+                            <div class="password-input-wrapper">
+                                <input 
+                                    type="password" 
+                                    id="password" 
+                                    name="password" 
+                                    class="form-input" 
+                                    required 
+                                    aria-describedby="password-error"
+                                    placeholder="Uw wachtwoord"
+                                    autocomplete="current-password"
+                                >
+                                <button 
+                                    type="button" 
+                                    class="password-toggle" 
+                                    onclick="togglePassword()"
+                                    aria-label="Toon/verberg wachtwoord"
+                                >
+                                    <span id="passwordToggleIcon">?</span>
+                                </button>
+                            </div>
+                            <div id="password-error" class="form-error" role="alert" aria-live="polite"></div>
+                        </div>
+
+                        <div class="form-options">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="remember" name="remember" class="form-checkbox">
+                                <span class="checkbox-text">Onthoud mij</span>
+                            </label>
+                            <a href="/forgot-password.html" class="forgot-password-link">
+                                Wachtwoord vergeten?
+                            </a>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" id="login-btn" class="btn btn-primary btn-large btn-full">
+                                <span class="btn-icon">?</span>
+                                Inloggen
+                            </button>
+                        </div>
+
+                        <div class="form-divider">
+                            <span>of</span>
+                        </div>
+
+                        <div class="social-login">
+                            <button type="button" class="btn btn-outline btn-large btn-full" onclick="socialLogin('google')">
+                                <span class="btn-icon">?</span>
+                                Inloggen met Google
+                            </button>
+                            <button type="button" class="btn btn-outline btn-large btn-full" onclick="socialLogin('facebook')">
+                                <span class="btn-icon">?</span>
+                                Inloggen met Facebook
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="auth-footer">
+                        <p class="auth-footer-text">
+                            Nog geen account? 
+                            <a href="/register.html" class="auth-link">Maak een account aan</a>
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">LucaStars</h3>
+                    <p class="footer-text">
+                        De meest toegankelijke game webshop van Nederland. 
+                        Voor iedereen, van jong tot oud.
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">Snelle Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="/home.html">Home</a></li>
+                        <li><a href="/games.html">Games</a></li>
+                        <li><a href="/register.html">Registreren</a></li>
+                        <li><a href="/contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">Klantenservice</h3>
+                    <ul class="footer-links">
+                        <li><a href="/contact.html">Contact</a></li>
+                        <li><a href="/faq.html">Veelgestelde Vragen</a></li>
+                        <li><a href="/terms.html">Algemene Voorwaarden</a></li>
+                        <li><a href="/privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">Contact</h3>
+                    <div class="footer-contact">
+                        <p><strong>Email:</strong> info@lucastars.nl</p>
+                        <p><strong>Telefoon:</strong> 020-1234567</p>
+                        <p><strong>Adres:</strong> KNSM-laan 312, 1019 LL Amsterdam</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 LucaStars Webshop. Alle rechten voorbehouden.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="/src/pages/login.js"></script>
+</body>
+</html>
