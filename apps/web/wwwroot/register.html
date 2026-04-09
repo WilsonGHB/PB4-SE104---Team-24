@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registreren - LucaStars Webshop</title>
+    <meta name="description" content="Maak een LucaStars account aan om te kunnen winkelen. Snel en veilig registreren.">
+    <link href="/assets/css/default.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="navigation" role="navigation" aria-label="Hoofdnavigatie">
+            <div class="container">
+                <div class="nav-content">
+                    <a href="/home.html" class="logo" aria-label="LucaStars Webshop home">
+                        <span class="logo-text">Luca</span><span class="logo-accent">Stars</span>
+                    </a>
+                    <div class="nav-menu">
+                        <a href="/home.html" class="nav-link">Home</a>
+                        <a href="/games.html" class="nav-link">Games</a>
+                        <a href="/about.html" class="nav-link">Over Ons</a>
+                        <a href="/contact.html" class="nav-link">Contact</a>
+                    </div>
+                    <div class="nav-actions">
+                        <button class="btn btn-outline" onclick="location.href='/login.html'">
+                            <span class="btn-icon">?</span>
+                            Inloggen
+                        </button>
+                        <button class="btn btn-cart" onclick="location.href='/home.html'" aria-label="Winkelmand">
+                            <span class="btn-icon">?</span>
+                            Winkelmand
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <section class="auth-section" role="main">
+                <div class="auth-container">
+                    <div class="auth-header">
+                        <h1 class="auth-title">Account Aanmaken</h1>
+                        <p class="auth-subtitle">Maak een account aan en begin met winkelen</p>
+                    </div>
+
+                    <form class="auth-form" id="registerForm" onsubmit="handleRegister(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName" class="form-label">
+                                    Voornaam
+                                    <span class="required" aria-label="verplicht">*</span>
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="firstName" 
+                                    name="firstName" 
+                                    class="form-input" 
+                                    required 
+                                    aria-describedby="firstName-error"
+                                    placeholder="Jan"
+                                    autocomplete="given-name"
+                                >
+                                <div id="firstName-error" class="form-error" role="alert" aria-live="polite"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="lastName" class="form-label">
+                                    Achternaam
+                                    <span class="required" aria-label="verplicht">*</span>
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="lastName" 
+                                    name="lastName" 
+                                    class="form-input" 
+                                    required 
+                                    aria-describedby="lastName-error"
+                                    placeholder="Janssen"
+                                    autocomplete="family-name"
+                                >
+                                <div id="lastName-error" class="form-error" role="alert" aria-live="polite"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email" class="form-label">
+                                E-mailadres
+                                <span class="required" aria-label="verplicht">*</span>
+                            </label>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                class="form-input" 
+                                required 
+                                aria-describedby="email-error"
+                                placeholder="uw@email.nl"
+                                autocomplete="email"
+                            >
+                            <div id="email-error" class="form-error" role="alert" aria-live="polite"></div>
+                        </div>
+
+                        
+                        <div class="form-group">
+                            <label for="password" class="form-label">
+                                Wachtwoord
+                                <span class="required" aria-label="verplicht">*</span>
+                            </label>
+                            <div class="password-input-wrapper">
+                                <input 
+                                    type="password" 
+                                    id="password" 
+                                    name="password" 
+                                    class="form-input" 
+                                    required 
+                                    aria-describedby="password-error password-requirements"
+                                    placeholder="Kies een sterk wachtwoord"
+                                    autocomplete="new-password"
+                                >
+                                <button 
+                                    type="button" 
+                                    class="password-toggle" 
+                                    onclick="togglePassword('password')"
+                                    aria-label="Toon/verberg wachtwoord"
+                                >
+                                    <span id="passwordToggleIcon">?</span>
+                                </button>
+                            </div>
+                            <div id="password-requirements" class="form-help" aria-live="polite">
+                                Wachtwoord moet minimaal 8 tekens lang zijn met letters en cijfers
+                            </div>
+                            <div id="password-error" class="form-error" role="alert" aria-live="polite"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirmPassword" class="form-label">
+                                Bevestig wachtwoord
+                                <span class="required" aria-label="verplicht">*</span>
+                            </label>
+                            <div class="password-input-wrapper">
+                                <input 
+                                    type="password" 
+                                    id="confirmPassword" 
+                                    name="confirmPassword" 
+                                    class="form-input" 
+                                    required 
+                                    aria-describedby="confirmPassword-error"
+                                    placeholder="Herhaal uw wachtwoord"
+                                    autocomplete="new-password"
+                                >
+                                <button 
+                                    type="button" 
+                                    class="password-toggle" 
+                                    onclick="togglePassword('confirmPassword')"
+                                    aria-label="Toon/verberg wachtwoord"
+                                >
+                                    <span id="confirmPasswordToggleIcon">?</span>
+                                </button>
+                            </div>
+                            <div id="confirmPassword-error" class="form-error" role="alert" aria-live="polite"></div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="newsletter" name="newsletter" class="form-checkbox">
+                                <span class="checkbox-text">Ja, ik wil de nieuwsbrief ontvangen met aanbiedingen</span>
+                            </label>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="terms" name="terms" class="form-checkbox" required>
+                                <span class="checkbox-text">
+                                    Ik ga akkoord met de 
+                                    <a href="/terms.html" target="_blank" class="auth-link">algemene voorwaarden</a> 
+                                    en 
+                                    <a href="/privacy.html" target="_blank" class="auth-link">privacy policy</a>
+                                    <span class="required" aria-label="verplicht">*</span>
+                                </span>
+                            </label>
+                            <div id="terms-error" class="form-error" role="alert" aria-live="polite"></div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-large btn-full">
+                                <span class="btn-icon">+</span>
+                                Account Aanmaken
+                            </button>
+                        </div>
+
+                        <div class="form-divider">
+                            <span>of</span>
+                        </div>
+
+                        <div class="social-login">
+                            <button type="button" class="btn btn-outline btn-large btn-full" onclick="socialRegister('google')">
+                                <span class="btn-icon">?</span>
+                                Registreren met Google
+                            </button>
+                            <button type="button" class="btn btn-outline btn-large btn-full" onclick="socialRegister('facebook')">
+                                <span class="btn-icon">?</span>
+                                Registreren met Facebook
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="auth-footer">
+                        <p class="auth-footer-text">
+                            Al een account? 
+                            <a href="/login.html" class="auth-link">Log hier in</a>
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3 class="footer-title">LucaStars</h3>
+                    <p class="footer-text">
+                        De meest toegankelijke game webshop van Nederland. 
+                        Voor iedereen, van jong tot oud.
+                    </p>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">Snelle Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="/home.html">Home</a></li>
+                        <li><a href="/games.html">Games</a></li>
+                        <li><a href="/login.html">Inloggen</a></li>
+                        <li><a href="/contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">Klantenservice</h3>
+                    <ul class="footer-links">
+                        <li><a href="/contact.html">Contact</a></li>
+                        <li><a href="/faq.html">Veelgestelde Vragen</a></li>
+                        <li><a href="/terms.html">Algemene Voorwaarden</a></li>
+                        <li><a href="/privacy.html">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3 class="footer-title">Contact</h3>
+                    <div class="footer-contact">
+                        <p><strong>Email:</strong> info@lucastars.nl</p>
+                        <p><strong>Telefoon:</strong> 020-1234567</p>
+                        <p><strong>Adres:</strong> KNSM-laan 312, 1019 LL Amsterdam</p>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 LucaStars Webshop. Alle rechten voorbehouden.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function handleRegister(event) {
+            event.preventDefault();
+            
+            const formData = {
+                firstName: document.getElementById('firstName').value,
+                lastName: document.getElementById('lastName').value,
+                email: document.getElementById('email').value,
+                password: document.getElementById('password').value,
+                confirmPassword: document.getElementById('confirmPassword').value,
+                newsletter: document.getElementById('newsletter').checked,
+                terms: document.getElementById('terms').checked
+            };
+            
+            // Clear previous errors
+            clearErrors();
+            
+            // Validation
+            let hasErrors = false;
+            
+            if (!formData.firstName.trim()) {
+                showError('firstName-error', 'Voer uw voornaam in');
+                hasErrors = true;
+            }
+            
+            if (!formData.lastName.trim()) {
+                showError('lastName-error', 'Voer uw achternaam in');
+                hasErrors = true;
+            }
+            
+            if (!validateEmail(formData.email)) {
+                showError('email-error', 'Voer een geldig e-mailadres in');
+                hasErrors = true;
+            }
+            
+                        
+            if (!validatePassword(formData.password)) {
+                showError('password-error', 'Wachtwoord moet minimaal 8 tekens lang zijn met letters en cijfers');
+                hasErrors = true;
+            }
+            
+            if (formData.password !== formData.confirmPassword) {
+                showError('confirmPassword-error', 'Wachtwoorden komen niet overeen');
+                hasErrors = true;
+            }
+            
+            if (!formData.terms) {
+                showError('terms-error', 'U moet akkoord gaan met de algemene voorwaarden');
+                hasErrors = true;
+            }
+            
+            if (hasErrors) {
+                return;
+            }
+            
+            // Simulate registration (in real app, this would be an API call)
+            console.log('Registration attempt:', formData);
+            
+            // Show success message
+            showSuccess('Account succesvol aangemaakt! Redirecting...');
+            
+            // Redirect to login page after 2 seconds
+            setTimeout(() => {
+                window.location.href = '/login.html';
+            }, 2000);
+        }
+        
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        function validatePhone(phone) {
+            const re = /^(\+31|0|0031)[0-9]{9}$|^06[0-9]{8}$/;
+            return re.test(phone.replace(/[-\s]/g, ''));
+        }
+        
+        function validatePassword(password) {
+            // At least 8 characters, with letters and numbers
+            const re = /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*#?&]{8,}$/;
+            return re.test(password);
+        }
+        
+        function togglePassword(fieldId) {
+            const passwordInput = document.getElementById(fieldId);
+            const toggleIcon = document.getElementById(fieldId + 'ToggleIcon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleIcon.textContent = '?';
+            } else {
+                passwordInput.type = 'password';
+                toggleIcon.textContent = '?';
+            }
+        }
+        
+        function showError(elementId, message) {
+            const errorElement = document.getElementById(elementId);
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+        }
+        
+        function clearErrors() {
+            const errors = document.querySelectorAll('.form-error');
+            errors.forEach(error => {
+                error.textContent = '';
+                error.style.display = 'none';
+            });
+        }
+        
+        function showSuccess(message) {
+            // Create success toast
+            const toast = document.createElement('div');
+            toast.className = 'toast toast-success';
+            toast.textContent = message;
+            toast.style.cssText = 
+                'position: fixed;' +
+                'top: 20px;' +
+                'right: 20px;' +
+                'background: #28a745;' +
+                'color: white;' +
+                'padding: 16px 24px;' +
+                'border: 3px solid #1e7e34;' +
+                'border-radius: 8px;' +
+                'font-size: 18px;' +
+                'font-weight: 600;' +
+                'z-index: 1000;' +
+                'opacity: 0;' +
+                'transition: opacity 0.3s;';
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.opacity = '1';
+            }, 100);
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => {
+                    if (document.body.contains(toast)) {
+                        document.body.removeChild(toast);
+                    }
+                }, 300);
+            }, 3000);
+        }
+        
+        function socialRegister(provider) {
+            showSuccess('Redirecting to ' + provider + ' registration...');
+            // In real app, this would redirect to OAuth provider
+            setTimeout(() => {
+                window.location.href = '/home.html';
+            }, 1500);
+        }
+        
+        // Real-time password validation
+        document.getElementById('password').addEventListener('input', function() {
+            const password = this.value;
+            const requirements = document.getElementById('password-requirements');
+            
+            if (password.length > 0) {
+                if (validatePassword(password)) {
+                    requirements.style.color = '#28a745';
+                    requirements.textContent = '? Wachtwoord voldoet aan de eisen';
+                } else {
+                    requirements.style.color = '#cc0000';
+                    requirements.textContent = '? Wachtwoord moet minimaal 8 tekens lang zijn met letters en cijfers';
+                }
+            } else {
+                requirements.style.color = '#666666';
+                requirements.textContent = 'Wachtwoord moet minimaal 8 tekens lang zijn met letters en cijfers';
+            }
+        });
+        
+        // Real-time confirm password validation
+        document.getElementById('confirmPassword').addEventListener('input', function() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = this.value;
+            const errorElement = document.getElementById('confirmPassword-error');
+            
+            if (confirmPassword.length > 0) {
+                if (password === confirmPassword) {
+                    errorElement.textContent = '';
+                    errorElement.style.display = 'none';
+                } else {
+                    showError('confirmPassword-error', 'Wachtwoorden komen niet overeen');
+                }
+            }
+        });
+    </script>
+
+    <style>
+        /* Additional styles for registration page */
+        .auth-section {
+            padding: 4rem 0;
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .auth-container {
+            max-width: 600px;
+            width: 100%;
+            background: #ffffff;
+            border: 3px solid #000000;
+            border-radius: 12px;
+            padding: 3rem;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .auth-title {
+            font-size: 36px;
+            font-weight: 700;
+            color: #000000;
+            margin-bottom: 1rem;
+        }
+
+        .auth-subtitle {
+            font-size: 18px;
+            color: #666666;
+            line-height: 1.6;
+        }
+
+        .auth-form {
+            margin-bottom: 2rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 18px;
+            font-weight: 600;
+            color: #000000;
+            margin-bottom: 0.5rem;
+        }
+
+        .required {
+            color: #cc0000;
+            margin-left: 4px;
+        }
+
+        .optional {
+            color: #666666;
+            font-size: 14px;
+            font-weight: 400;
+            margin-left: 4px;
+        }
+
+        .form-input {
+            width: 100%;
+            font-size: 18px;
+            padding: 16px;
+            border: 3px solid #000000;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #000000;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: 3px solid #0066cc;
+            outline-offset: 2px;
+            border-color: #0066cc;
+            box-shadow: 0 0 0 3px rgba(0,102,204,0.1);
+        }
+
+        .form-input::placeholder {
+            color: #999999;
+        }
+
+        .password-input-wrapper {
+            position: relative;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            padding: 8px;
+            color: #666666;
+            transition: color 0.3s ease;
+        }
+
+        .password-toggle:hover, .password-toggle:focus {
+            color: #0066cc;
+            outline: 2px solid #0066cc;
+            outline-offset: 2px;
+        }
+
+        .form-error {
+            color: #cc0000;
+            font-size: 16px;
+            font-weight: 600;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .form-help {
+            font-size: 14px;
+            color: #666666;
+            margin-top: 0.5rem;
+            line-height: 1.4;
+        }
+
+        .checkbox-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 16px;
+            color: #000000;
+            cursor: pointer;
+            line-height: 1.5;
+        }
+
+        .form-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #000000;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .form-actions {
+            margin-bottom: 2rem;
+        }
+
+        .btn-full {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .form-divider {
+            text-align: center;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .form-divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #cccccc;
+        }
+
+        .form-divider span {
+            background: #ffffff;
+            padding: 0 1rem;
+            color: #666666;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .social-login {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .auth-footer {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .auth-footer-text {
+            font-size: 16px;
+            color: #666666;
+        }
+
+        .auth-link {
+            color: #0066cc;
+            text-decoration: none;
+            font-weight: 600;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .auth-link:hover, .auth-link:focus {
+            border-bottom-color: #0066cc;
+            color: #0052a3;
+        }
+
+        @media (max-width: 768px) {
+            .auth-container {
+                margin: 1rem;
+                padding: 2rem;
+            }
+
+            .auth-title {
+                font-size: 28px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>
