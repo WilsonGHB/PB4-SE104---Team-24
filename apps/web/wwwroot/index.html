@@ -1,19 +1,147 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-
-    <title>LucaStars Webshop</title>
-
-    <link href="/assets/css/default.css" rel="stylesheet">
-</head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="LucaStars Webshop - Toegankelijk shoppen voor iedereen" />
+  <title>LucaStars Webshop</title>
+    <link href="/assets/css/default.css" rel="stylesheet"></head>
 
 <body>
-    <webshop-page-index></webshop-page-index>
 
-    <script src="/src/pages/index.ts" type="module"></script>
+  <!-- ── NAVIGATIE ── -->
+  <nav>
+    <a href="home.html" class="nav-logo">Luca<span>Stars</span></a>
+    <div class="nav-btns">
+      <a href="login.html" class="btn btn-outline"> Inloggen</a>
+      <a href="register.html" class="btn btn-primary">Registreren</a>
+      <button class="cart-btn" onclick="showToast('Winkelmand functionaliteit wordt ontwikkeld')">
+         Winkelmand
+      </button>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ── HERO ── -->
+    <section class="hero">
+      <div class="container">
+        <h1>Welkom bij de <span class="highlight">LucaStars</span> Webshop!</h1>
+        <p>
+          Ontdek onze geweldige collectie producten. Of je nu jong of oud bent,
+          bij LucaStars vind je altijd iets dat bij je past. Shop eenvoudig,
+          veilig en toegankelijk voor iedereen.
+        </p>
+        <div class="hero-btns">
+          <a href="#products" class="btn btn-primary" style="padding:0.6rem 1.4rem;font-size:1rem;">
+            Bekijk Producten
+          </a>
+          <a href="#about" class="btn-accent">Over Ons</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── GAMES SECTIE ── -->
+    <section class="section" id="products">
+      <div class="container">
+
+        <div class="section-header">
+          <span class="section-tag">Populaire Games</span>
+          <h2>Ontdek Onze Game Collectie</h2>
+          <p>De nieuwste en populairste games voor elke gamer</p>
+        </div>
+
+        <!-- Zoek & Filter -->
+        <div class="search-filter-section">
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder=" Zoek games..."
+            oninput="filterGames()"
+            autocomplete="off"
+          />
+          <span class="filter-label">Filter op genre:</span>
+          <select id="genreFilter" class="genre-filter" onchange="filterGames()">
+            <option value="">Alle Genres</option>
+            <option value="Action RPG">Action RPG</option>
+            <option value="Fantasy MMO">Fantasy MMO</option>
+            <option value="Racing">Racing</option>
+            <option value="Puzzle">Puzzle</option>
+            <option value="Horror Survival">Horror Survival</option>
+            <option value="Strategy">Strategy</option>
+          </select>
+          <button class="reset-filters-btn" onclick="resetFilters()">↻ Reset Filters</button>
+        </div>
+
+
+        <!-- Waarom LucaStars -->
+        <div class="section-header" style="margin-top: 4rem;" id="about">
+          <span class="section-tag">Waarom LucaStars?</span>
+          <h2>De Beste Game Ervaring</h2>
+          <p>Professionele service en de nieuwste games</p>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem;">
+          <div class="card">
+            <h3> Toegankelijk voor Iedereen</h3>
+            <p>Onze webshop is ontworpen met aandacht voor toegankelijkheid, zodat gamers van alle niveaus comfortabel kunnen shoppen.</p>
+          </div>
+          <div class="card">
+            <h3> Veilig Betalen</h3>
+            <p>Betaal veilig en vertrouwd met diverse betaalmethoden. Jouw privacy en veiligheid zijn onze prioriteit.</p>
+          </div>
+          <div class="card">
+            <h3> Snelle Levering</h3>
+            <p>Bestel vandaag en ontvang je games direct. We bieden digitale levering en fysieke opties.</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <p>&copy; 2026 LucaStars Webshop. Alle rechten voorbehouden.</p>
+    <p style="margin-top: 0.5rem;">
+      <a href="terms.html">Algemene Voorwaarden</a>
+      <span style="margin: 0 0.25rem;">|</span>
+      <a href="privacy.html">Privacy Policy</a>
+    </p>
+  </footer>
+
+  <!-- Toast melding -->
+  <div id="toast"></div>
+
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 2500);
+    }
+
+    function filterGames() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const g = document.getElementById('genreFilter').value;
+      document.querySelectorAll('.game-card').forEach(card => {
+        const name = card.querySelector('h3').textContent.toLowerCase();
+        const genre = card.dataset.genre;
+        const matchQ = !q || name.includes(q);
+        const matchG = !g || genre === g;
+        card.style.display = (matchQ && matchG) ? '' : 'none';
+      });
+    }
+
+    function resetFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('genreFilter').value = '';
+      filterGames();
+    }
+  </script>
+
 </body>
-
 </html>
